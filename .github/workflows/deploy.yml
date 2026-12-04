@@ -21,6 +21,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Switch GitHub Pages to workflow mode
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: gh api -X PUT "repos/${GH_REPO}/pages" -f "build_type=workflow" || true
       - uses: actions/configure-pages@v5
         with:
           enablement: true
